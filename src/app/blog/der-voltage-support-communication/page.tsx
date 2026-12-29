@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { Network } from "lucide-react";
+import Image from "next/image";
 import { PageShell } from "@/components/page-shell";
+import { posts } from "@/lib/site-data";
 import { TableOfContents, type TocItem } from "@/components/toc";
 import { H2, H3 } from "@/components/prose";
 
-export const metadata: Metadata = { 
-  title: "DER Voltage Support Meets Digital Grids | Ejikeme Amako" 
+const post = posts.find((p) => p.slug === "der-voltage-support-communication")!;
+
+export const metadata: Metadata = {
+  title: post.title,
+  description: post.summary,
+  openGraph: { type: "article", title: post.title, description: post.summary, images: [post.cover.src] },
 };
 
 const toc: TocItem[] = [
@@ -22,13 +27,12 @@ export default function BlogPost() {
   return (
     <PageShell
       title="DER Voltage Support Meets Digital Grids: Smart Inverter Control and Communication‑Aware BESS Scheduling in Modern Active Distribution Networks"
-      toc={<TableOfContents title="Contents" icon={<Network className="h-3.5 w-3.5" />} items={toc} />}>
-      <p className="text-sm text-[var(--mm-text-light)] mb-6">
-        By Ejikeme A. Amako • July, 2026 • 7 min read
-      </p>
+      prose
+      lead={<p className="muted">By Ejikeme A. Amako, {post.date}, {post.readTime}</p>}
+      toc={<TableOfContents items={toc} />}>
 
-      <div className="prose prose-lg max-w-none">
-        <blockquote className="italic text-lg border-l-4 border-[var(--mm-link)] pl-4 my-6">
+      <div>
+        <blockquote>
           "The electric grid of the future won't simply be cleaner—it will be more connected, more intelligent, 
           and increasingly dependent on both electrical and digital infrastructure."
         </blockquote>
@@ -155,12 +159,8 @@ export default function BlogPost() {
         </p>
 
         <div className="my-8">
-          <img 
-            src="/images/Smart_inverter_functions_2.jpg" 
-            alt="Smart Inverter Functions and Curve"
-            className="w-full rounded-lg"
-          />
-          <p className="text-sm text-[var(--mm-text-light)] italic mb-0">
+          <Image src="/images/Smart_inverter_functions_2.jpg" alt="Smart Inverter Functions and Curve" width={1212} height={1024} sizes="(max-width: 768px) 92vw, 720px" />
+          <p className="text-base text-[var(--mm-text-light)] italic mb-0">
             <strong>Figure:</strong> Smart Inverter Volt–VAr, Volt–Watt, and combined Volt–VAr/Volt–Watt functions and 
             Inverter control capability.
           </p>
@@ -175,7 +175,7 @@ export default function BlogPost() {
         <p>
           A Distribution System Operator (DSO) might need to coordinate multiple battery systems spread across 
           several communities—monitoring their state of charge, collecting telemetry data, and sending out new 
-          operating commands as network conditions shift. and managing continencies in real time. 
+          operating commands as network conditions shift, and managing contingencies in real time. 
           This is where communication networks become just as critical as the electrical devices themselves.
         </p>
 
@@ -183,7 +183,7 @@ export default function BlogPost() {
           This raises an important question that a lot of optimization studies tend to gloss over:
         </p>
 
-        <p className="text-lg font-semibold text-[var(--mm-heading)] pl-6 border-l-4 border-[var(--mm-link)]">
+        <p className="text-xl font-semibold text-[var(--heading)]">
           What happens when the communication network itself gets congested?
         </p>
 
@@ -222,12 +222,8 @@ export default function BlogPost() {
           limits—while maintaining synchronized interactions between the DSO and multiple communities' DERs.
         </p>
         <div className="my-8">
-          <img 
-            src="/images/DER_Support_main.jpg" 
-            alt="Integrated power–communication co-simulation architecture"
-            className="w-full rounded-lg"
-          />
-          <p className="text-sm text-[var(--mm-text-light)] italic mb-0">
+          <Image src="/images/DER_Support_main.jpg" alt="Integrated power–communication co-simulation architecture" width={1536} height={1024} sizes="(max-width: 768px) 92vw, 720px" />
+          <p className="text-base text-[var(--mm-text-light)] italic mb-0">
             <strong>Figure:</strong> Integrated power–communication co-simulation architecture.
           </p>
         </div>
@@ -316,9 +312,9 @@ export default function BlogPost() {
                 Evaluating the OpenDSS Combined Volt–VAr Volt–Watt Smart Inverter Function
               </a>
             </p>
-            <p className="text-sm text-[var(--mm-text)] mb-2">
+            <p className="text-base text-[var(--mm-text)] mb-2">
               E. A. Amako, A. Arzani and S. M. Mahajan, "Evaluating the OpenDSS Combined Volt-VAr Volt-Watt 
-              Smart Inverter Function," <em>2026 IEEE Texas Power and Energy Conference (TPEC)</em>, 
+              Smart Inverter Function," <em>2026 IEEE Texas Power and Energy Conference (TPEC)</em>,{" "}
               College Station, TX, USA, 2026, pp. 1-6,              
               <a 
                 href="https://doi.org/10.1109/TPEC67884.2026.11513038"
@@ -338,10 +334,10 @@ export default function BlogPost() {
                 rel="noopener noreferrer"
                 className="text-[var(--mm-link)] hover:underline"
               >
-                Integrated Power–Communication Framework for BESS Scheduling in Multi-Community Active        Distribution Networks
+                Integrated Power–Communication Framework for BESS Scheduling in Multi-Community Active Distribution Networks
               </a>
             </p>
-            <p className="text-sm text-[var(--mm-text)] mb-2">
+            <p className="text-base text-[var(--mm-text)] mb-2">
               E. A. Amako, A. Arzani and S. M. Mahajan, "Integrated Power–Communication Framework for BESS Scheduling in Multi-Community Active Distribution Networks," in <em>IEEE Transactions on Industry Applications</em>, doi: 10.1109/TIA.2026.3731545,
               <a 
                 href="https://doi.org/10.1109/TIA.2026.3731545"
@@ -365,7 +361,7 @@ export default function BlogPost() {
                 Communication-Aware Scheduling and Coordination of DERs in Active Distribution Networks
               </a>
             </p>
-            <p className="text-sm text-[var(--mm-text)] mb-2">
+            <p className="text-base text-[var(--mm-text)] mb-2">
               Dissertation,
               <a 
                 href="https://www.proquest.com/openview/ccaab5e0c71e7789112faf3b42e2bdd7/1?pq-origsite=gscholar&cbl=18750&diss=y"

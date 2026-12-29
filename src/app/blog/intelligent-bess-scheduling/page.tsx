@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
-import { BookText } from "lucide-react";
+import Image from "next/image";
 import { PageShell } from "@/components/page-shell";
+import { posts } from "@/lib/site-data";
 import { TableOfContents, type TocItem } from "@/components/toc";
 import { H2, H3 } from "@/components/prose";
 import { BlockMath } from "react-katex";
 import "katex/dist/katex.min.css";
 
-export const metadata: Metadata = { 
-  title: "Smarter Batteries, Smarter Grids: Intelligent BESS Scheduling | Ejikeme Amako" 
+const post = posts.find((p) => p.slug === "intelligent-bess-scheduling")!;
+
+export const metadata: Metadata = {
+  title: post.title,
+  description: post.summary,
+  openGraph: { type: "article", title: post.title, description: post.summary, images: [post.cover.src] },
 };
 
 const toc: TocItem[] = [
@@ -22,13 +27,12 @@ export default function BlogPost() {
   return (
     <PageShell
       title="Smarter Batteries, Smarter Grids: How Intelligent Battery Scheduling Is Transforming Modern Power Networks"
-      toc={<TableOfContents title="Contents" icon={<BookText className="h-3.5 w-3.5" />} items={toc} />}>
-      <p className="text-sm text-[var(--mm-text-light)] mb-6">
-        By Ejikeme A. Amako • May, 2026 • 8 min read
-      </p>
+      prose
+      lead={<p className="muted">By Ejikeme A. Amako, {post.date}, {post.readTime}</p>}
+      toc={<TableOfContents items={toc} />}>
 
-      <div className="prose prose-lg max-w-none">
-        <blockquote className="italic text-lg border-l-4 border-[var(--mm-link)] pl-4 my-6">
+      <div>
+        <blockquote>
           "The future electric grid won't simply generate cleaner energy—it will have to think smarter about when, where, and how that energy is used."
         </blockquote>
         <p>
@@ -92,7 +96,7 @@ export default function BlogPost() {
 
         <p>
         Batteries help smooth out these wild swings by storing surplus solar energy during the day and releasing
-        it when demand peaks. But figuring out <strong>when</strong> each battery should charge, <strong>how much</strong> energy to store, and
+        it when demand peaks. But figuring out <strong>when</strong> each battery should charge, <strong>how much</strong> energy to store, and{" "}
         <strong>when</strong> to discharge during cloud-cover events becomes incredibly complex as more communities and
         distributed resources join the grid.
         </p>
@@ -103,7 +107,7 @@ export default function BlogPost() {
         straightforward but important question:
         </p>
 
-        <p className="text-lg font-semibold text-[var(--mm-heading)] pl-6 border-l-4 border-[var(--mm-link)]">
+        <p className="text-xl font-semibold text-[var(--heading)]">
         Can neighboring communities coordinate their battery systems to mitigate voltage instability instead of
         each operating independently?
         </p>
@@ -129,7 +133,7 @@ export default function BlogPost() {
         But those results naturally raised another question:
         </p>
 
-        <p className="text-lg font-semibold text-[var(--mm-heading)] pl-3 border-l-4 border-[var(--mm-link)]">
+        <p className="text-xl font-semibold text-[var(--heading)]">
         Would this approach still work for real utility-scale distribution systems with thousands of buses and
         multiple independent communities?
         </p>
@@ -149,23 +153,15 @@ export default function BlogPost() {
         </p>
 
         <div className="my-8">
-          <img 
-            src="/images/PSOImage.jpg" 
-            alt="Bio-inspired foundation of the implementation of PSO algorithm"
-            className="w-full rounded-lg"
-          />
-          <p className="text-sm text-[var(--mm-text-light)] italic text-center mt-2">
+          <Image src="/images/PSOImage.jpg" alt="Bio-inspired foundation of the implementation of PSO algorithm" width={680} height={299} sizes="(max-width: 768px) 92vw, 720px" />
+          <p className="text-base text-[var(--mm-text-light)] italic text-center mt-2">
             <strong>Figure:</strong> Bio-inspired foundation of the implementation of PSO algorithm.
           </p>
         </div>
 
           <div className="my-8">
-          <img 
-            src="/images/Blog_1_main_detail.jpg" 
-            alt="How Intelligent Battery Scheduling is Transforming Modern Power Networks"
-            className="w-full rounded-lg"
-          />
-          <p className="text-sm text-[var(--mm-text-light)] italic text-center mt-2">
+          <Image src="/images/Blog_1_main_detail.jpg" alt="How Intelligent Battery Scheduling is Transforming Modern Power Networks" width={1466} height={1024} sizes="(max-width: 768px) 92vw, 720px" />
+          <p className="text-base text-[var(--mm-text-light)] italic text-center mt-2">
             <strong>Figure:</strong> How Intelligent Battery Scheduling is Transforming Modern Power Networks.
           </p>
         </div>
@@ -181,17 +177,14 @@ export default function BlogPost() {
           approach provides a solid starting point without burning computational resources on expensive optimization.
         </p>
 
-        <div
-          className="my-8 p-6 bg-gradient-to-br from-green-500/10 to-teal-500/10 rounded-lg border border-[var(--mm-border)]"
-          style={{ fontFamily: '"Segoe Print", cursive' }}
-        >
-          <p className="text-sm text-[var(--mm-text-light)] italic mb-2">
+        <div className="equation-panel">
+          <p className="text-base text-[var(--mm-text-light)] italic mb-2">
             <strong>Stage 1 — Rule-Based BESS Scheduling</strong>: Here it compares each community's PV generation, load demand,
             and battery state of charge to determine whether the BESS should
             charge, discharge, or remain idle.
           </p>
 
-          <div style={{ fontSize: '0.8em' }}>
+          <div>
             <BlockMath
               math={String.raw`
             P_{k}^{\mathrm{BESS},n} =
@@ -246,17 +239,14 @@ export default function BlogPost() {
           Rather than optimizing each battery independently, the framework coordinates them so neighboring 
           communities work together to reduce stress on the distribution network.
         </p>
-        <div
-          className="my-8 p-6 bg-gradient-to-br from-green-500/10 to-teal-500/10 rounded-lg border border-[var(--mm-border)]"
-          style={{ fontFamily: '"Segoe Print", cursive' }}
-        >
-          <p className="text-sm text-[var(--mm-text-light)] italic mb-2">
+        <div className="equation-panel">
+          <p className="text-base text-[var(--mm-text-light)] italic mb-2">
             <strong>Stage 2 — Community Scheduling Optimizer Model</strong> determines charging and discharging
             schedules for each community’s BESS. The optimizer minimizes the maximum deviation between the net
             demand and its daily average at each community’s PCC.
           </p>
 
-          <div style={{ fontSize: '0.8em' }}>
+          <div>
             <BlockMath
             math={String.raw`
               \min_{P_k^{\mathrm{BESS}}} \; \Delta_k
@@ -271,7 +261,7 @@ export default function BlogPost() {
               + g_{(x)}
             `}
           />
-          <p className="text-sm text-[var(--mm-text-light)] italic mt-4 mb-2">
+          <p className="text-base text-[var(--mm-text-light)] italic mt-4 mb-2">
             <strong>Subject to:</strong>
           </p>
           <BlockMath
@@ -360,8 +350,8 @@ export default function BlogPost() {
                 BESS Scheduling for Two Communities of an Active Distribution Network
               </a>
             </p>
-            <p className="text-sm text-[var(--mm-text)] mb-2">
-              E. A. Amako, A. Arzani and S. M. Mahajan, "BESS Scheduling for Two Communities of an Active Distribution Network," 
+            <p className="text-base text-[var(--mm-text)] mb-2">
+              E. A. Amako, A. Arzani and S. M. Mahajan, "BESS Scheduling for Two Communities of an Active Distribution Network,"{" "}
               <em>2025 IEEE Texas Power and Energy Conference (TPEC)</em>, College Station, TX, USA, 2025, pp. 1-6,
               <a 
                 href="https://doi.org/10.1109/TPEC63981.2025.10907021"
@@ -372,7 +362,7 @@ export default function BlogPost() {
                 https://doi.org/10.1109/TPEC63981.2025.10907021
               </a>
             </p>
-            <p className="text-xs text-[var(--mm-text-light)] mb-0">
+            <p className="text-base text-[var(--mm-text-light)] mb-0">
               <em>IEEE Texas Power and Energy Conference (TPEC), 2025</em>
             </p>
           </div>
@@ -388,7 +378,7 @@ export default function BlogPost() {
                 Heuristic-Based Scheduling of BESS for Multi-Community Large-Scale Active Distribution Network
               </a>
             </p>
-            <p className="text-sm text-[var(--mm-text)] mb-2">
+            <p className="text-base text-[var(--mm-text)] mb-2">
               Amako, E. A., Arzani, A., & Mahajan, S. M. (2025). Heuristic-Based Scheduling of BESS for 
               Multi-Community Large-Scale Active Distribution Network. <em>Electricity</em>, <em>6</em>(3), 36. 
               <a 
@@ -400,7 +390,7 @@ export default function BlogPost() {
                 https://doi.org/10.3390/electricity6030036
               </a>
             </p>
-            <p className="text-xs text-[var(--mm-text-light)] mb-0">
+            <p className="text-base text-[var(--mm-text-light)] mb-0">
               <em>Electricity (MDPI), 2025</em>
             </p>
           </div>

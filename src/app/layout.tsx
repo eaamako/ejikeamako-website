@@ -1,134 +1,72 @@
-import type { Metadata } from "next";
-import { Ubuntu, Ubuntu_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
-import ClientBody from "./ClientBody";
-import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { SITE_URL, socials } from "@/lib/site-data";
 
-const ubuntu = Ubuntu({
-  variable: "--font-ubuntu",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
+const display = Archivo({ variable: "--font-display", subsets: ["latin"], display: "swap" });
+const body = Source_Sans_3({ variable: "--font-body", subsets: ["latin"], style: ["normal", "italic"], display: "swap" });
 
-const ubuntuMono = Ubuntu_Mono({
-  variable: "--font-ubuntu-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
+const title = "Ejikeme Amako | Power Systems Researcher";
+const description =
+  "Ejikeme Amako is an electrical engineering Ph.D. researcher at Tennessee Tech working on battery scheduling, smart inverters, and power–communication co-simulation for distribution grids.";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Ejikeme Amako - Ph.D. Researcher in Electrical Engineering",
-    template: "%s | Ejikeme Amako",
-  },
-  description:
-    "Ph.D. Researcher in Electrical Engineering at Tennessee Tech. Specializing in smart grid systems, energy management, deep reinforcement learning, and controller hardware-in-the-loop simulation. IEEE Senior Member.",
-  keywords: [
-    "Ejikeme Amako",
-    "Power Systems",
-    "Smart Grid",
-    "Electrical Engineering",
-    "Tennessee Tech",
-    "DER Integration",
-    "Energy Management",
-    "IEEE Member",
-    "Grid Modernization",
-    "Renewable Energy",
-  ],
-  authors: [{ name: "Ejikeme Amako" }],
-  creator: "Ejikeme Amako",
-  publisher: "Ejikeme Amako",
-  metadataBase: new URL("https://ejikeamako.com"),
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: "%s | Ejikeme Amako" },
+  description,
+  authors: [{ name: "Ejikeme Amako", url: SITE_URL }],
+  alternates: { types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ejikeamako.com",
-    siteName: "Ejikeme Amako - Ph.D. Researcher",
-    title: "Ejikeme Amako - Ph.D. Researcher in Electrical Engineering",
-    description:
-      "Ph.D. Researcher in Electrical Engineering at Tennessee Tech. Specializing in smart grid systems, energy management, and grid modernization. IEEE Senior Member.",
-    images: [
-      {
-        url: "/images/profile1.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Ejikeme Amako - Ph.D. Researcher",
-      },
-    ],
+    siteName: "Ejikeme Amako",
+    title,
+    description,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Ejikeme Amako, power systems researcher" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Ejikeme Amako - Ph.D. Researcher in Electrical Engineering",
-    description:
-      "Ph.D. Researcher in Electrical Engineering at Tennessee Tech. Specializing in smart grid systems and energy management. IEEE Senior Member.",
-    images: ["/images/profile1.jpg"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "any" },
       { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
       { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
     ],
-    apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [{ color: "#fbfcfd" }],
+};
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Ejikeme Amako",
+  alternateName: "Ejikeme A. Amako",
+  url: SITE_URL,
+  image: `${SITE_URL}/images/profile.jpg`,
+  jobTitle: "Graduate Research Assistant",
+  affiliation: { "@type": "CollegeOrUniversity", name: "Tennessee Technological University" },
+  knowsAbout: ["Power systems", "Battery energy storage scheduling", "Smart inverters", "IEEE 1547", "Co-simulation", "Hardware-in-the-loop testing"],
+  sameAs: socials.map((s) => s.href),
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${ubuntu.variable} ${ubuntuMono.variable}`}
-    >
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#0f2949" />
-        <link rel="preconnect" href="https://unpkg.com" />
-        <link rel="dns-prefetch" href="https://unpkg.com" />
-        <Script
-          strategy="afterInteractive"
-          crossOrigin="anonymous"
-          src="//unpkg.com/react-grab/dist/index.global.js"
-        />
-        <Script
-          strategy="afterInteractive"
-          crossOrigin="anonymous"
-          src="//unpkg.com/same-runtime/dist/index.global.js"
-        />
-      </head>
-      <body suppressHydrationWarning className="antialiased">
-        <a href="#main" className="skip-to-main">
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
+      <body suppressHydrationWarning>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+        <a href="#main" className="skip-to-main btn btn-primary">
           Skip to main content
         </a>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          <ClientBody>{children}</ClientBody>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+          <SiteHeader />
+          <main id="main">{children}</main>
+          <SiteFooter />
         </ThemeProvider>
       </body>
     </html>

@@ -97,16 +97,3 @@ export function SocialIcon({
   return <Comp className={className} />;
 }
 
-// Brand-ish accent colors used for the footer social icons.
-export const brandColors: Record<string, string> = {
-  email: "#ea4335",
-  twitter: "#1da1f2",
-  linkedin: "#0a66c2",
-  instagram: "#e1306c",
-  github: "#6e7681",
-  scholar: "#4285f4",
-  researchgate: "#00ccbb",
-  orcid: "#a6ce39",
-  feed: "#ee802f",
-  sitemap: "#8a929b",
-};
