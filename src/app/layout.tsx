@@ -42,11 +42,11 @@ export const metadata: Metadata = {
   authors: [{ name: "Ejikeme Amako" }],
   creator: "Ejikeme Amako",
   publisher: "Ejikeme Amako",
-  metadataBase: new URL("https://ejikemeamako.com"),
+  metadataBase: new URL("https://ejikeamako.com"),
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ejikemeamako.com",
+    url: "https://ejikeamako.com",
     siteName: "Ejikeme Amako - Ph.D. Researcher",
     title: "Ejikeme Amako - Ph.D. Researcher in Electrical Engineering",
     description:

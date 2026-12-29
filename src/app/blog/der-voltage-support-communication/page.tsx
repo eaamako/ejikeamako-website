@@ -330,18 +330,51 @@ export default function BlogPost() {
               </a>
             </p>
           </div>
+          <div className="p-4 bg-[var(--mm-card-bg)] rounded-lg border border-[var(--mm-border)]">
+            <p className="font-semibold text-[var(--mm-heading)] mb-2">
+              <a 
+                href="https://doi.org/10.1109/TIA.2026.3731545"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--mm-link)] hover:underline"
+              >
+                Integrated Power–Communication Framework for BESS Scheduling in Multi-Community Active        Distribution Networks
+              </a>
+            </p>
+            <p className="text-sm text-[var(--mm-text)] mb-2">
+              E. A. Amako, A. Arzani and S. M. Mahajan, "Integrated Power–Communication Framework for BESS Scheduling in Multi-Community Active Distribution Networks," in <em>IEEE Transactions on Industry Applications</em>, doi: 10.1109/TIA.2026.3731545,
+              <a 
+                href="https://doi.org/10.1109/TIA.2026.3731545"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--mm-link)] hover:underline ml-1"
+              >
+                https://doi.org/10.1109/TIA.2026.3731545.
+              </a>
+            </p>
+          </div>
           
           <div className="p-4 bg-[var(--mm-card-bg)] rounded-lg border border-[var(--mm-border)]">
             <p className="font-semibold text-[var(--mm-heading)] mb-2">
-              Integrated Power–Communication Framework for BESS Scheduling in Multi-Community Active Distribution Networks
+              <a 
+                href="https://www.proquest.com/openview/ccaab5e0c71e7789112faf3b42e2bdd7/1?pq-origsite=gscholar&cbl=18750&diss=y"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--mm-link)] hover:underline"
+              >
+                Communication-Aware Scheduling and Coordination of DERs in Active Distribution Networks
+              </a>
             </p>
             <p className="text-sm text-[var(--mm-text)] mb-2">
-              <em>IEEE Transactions on Industry Applications</em>
-            </p>
-            <p className="text-xs text-[var(--mm-text-light)] mb-0">
-              <span className="inline-flex items-center gap-1 px-2 py-1 bg-yellow-500/20 text-yellow-700 dark:text-yellow-400 rounded text-xs font-medium">
-                Under Review
-              </span>
+              Dissertation,
+              <a 
+                href="https://www.proquest.com/openview/ccaab5e0c71e7789112faf3b42e2bdd7/1?pq-origsite=gscholar&cbl=18750&diss=y"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--mm-link)] hover:underline ml-1"
+              >
+                https://www.proquest.com/openview/ccaab5e0c71e7789112faf3b42e2bdd7/1?pq-origsite=gscholar&cbl=18750&diss=y.
+              </a>
             </p>
           </div>
         </div>
