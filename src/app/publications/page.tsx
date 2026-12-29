@@ -9,12 +9,13 @@ export const metadata: Metadata = { title: "Publications | Ejikeme Amako" };
 const toc: TocItem[] = [
   { id: "journal-papers", label: "Journal Papers" },
   { id: "conference-papers", label: "Conference Papers" },
+  { id: "dissertation", label: "Dissertation" },
   { id: "poster-presentations", label: "Poster Presentations" },
 ];
 // Journal Papers
 const journal: React.ReactNode[] = [
   <>Amako, E. A., Arzani, A., &amp; Mahajan, S. M. (2026). DSO‑Coordinated Adaptive Droop Scheduling for Smart Inverter Functions in Active Distribution Networks Using Real‑Time Co‑Simulation. <em>IEEE Transactions on Smart Grid</em> (submitted).</>,
-  <>Amako, E. A., Arzani, A., &amp; Mahajan, S. M. (2026). Integrated Power–Communication Framework for BESS Scheduling in Multi‑Community Active Distribution Networks. <em>IEEE Transactions on Industry Applications</em> (submitted).</>,
+  <>Amako, E. A., Arzani, A., &amp; Mahajan, S. M. (2026). Integrated Power–Communication Framework for BESS Scheduling in Multi‑Community Active Distribution Networks. <em>IEEE Transactions on Industry Applications</em>, pp. 1–11. doi: <a href="https://doi.org/10.1109/TIA.2026.3731545" target="_blank" rel="noopener noreferrer">10.1109/TIA.2026.3731545</a>.</>,
   <>Amako, E. A., Arzani, A., &amp; Mahajan, S. M. (2025). Heuristic‑Based Scheduling of BESS for Multi‑Community Large‑Scale Active Distribution Network. <em>Electricity</em>, <em>6</em>(3), 36.</>,
   <>Obi, P. I., Oputa, O., &amp; Amako, E. A. (2022). Optimal Load Scheduling of Power Plants in a Grid Considering the Plant’s Capacity and Line Losses. <em>Arid Zone Journal of Engineering, Technology and Environment</em>, <em>18</em>(4), 669–682.</>,
   <>Obi, P. I., Amako, E. A., &amp; Ezeonye, C. S. (2022). High Impedance Fault Arc Analysis on 11 kV Distribution Networks. <em>Nigerian Journal of Technological Development</em>, Online ISSN: 2437‑2110, 143–149.</>,
@@ -41,6 +42,10 @@ const conference: React.ReactNode[] = [
   <>Amako, E. A., Obi, P. I., &amp; Onah, A. J. (2019). Generator Transient Stability Analysis for Improved Power System Protection. <em>2nd International Engineering Conference (IECON)</em>, pp. 439–451.</>,
 ];
 
+// Dissertation
+const dissertation: React.ReactNode[] = [
+  <>Amako, E. A. (2026). <em>Communication-Aware Scheduling and Coordination of DERs in Active Distribution Networks</em> [Doctoral dissertation, Tennessee Technological University]. ProQuest Dissertations &amp; Theses, 33033537. <a href="https://www.proquest.com/openview/ccaab5e0c71e7789112faf3b42e2bdd7/1?pq-origsite=gscholar&cbl=18750&diss=y" target="_blank" rel="noopener noreferrer">View on ProQuest</a>.</>,
+];
 
 const posters: React.ReactNode[] = [
   <>Amako, E. A., Arzani, A., &amp; Mahajan, S. M. (2026). DSO-Coordinated Adaptive Droop Scheduling for Smart Inverter Functions in Active Distribution Networks Using Real-Time Co-Simulation [Journal Architecture Submitted]. In <em>IEEE Transcations on Smart Grid</em>.</>,
@@ -131,11 +136,15 @@ export default function PublicationsPage() {
       <Bibliography items={conference} />
 
       <hr/>
+      <H2 id="dissertation"><span style={{ color: "#c9741a" }}>Dissertation</span></H2>
+      <Bibliography items={dissertation} />
+
+      <hr/>
       <H2 id="poster-presentations"><span style={{ color: "#c9741a" }}>Poster Presentations</span></H2>
       <Bibliography items={posters} />
 
       <p className="mt-6">
-        <em>Last updated: June 15, 2026</em>
+        <em>Last updated: December 29, 2026</em>
       </p>
     </PageShell>
   );
