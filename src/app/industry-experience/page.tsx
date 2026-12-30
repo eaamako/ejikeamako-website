@@ -40,7 +40,7 @@ const roles = [
 ];
 
 const education = [
-  { title: "Ph.D. in Electrical Engineering (in progress)", detail: "Tennessee Technological University, Cookeville, Tennessee, USA. CGPA 3.88/4.00" },
+  { title: "Ph.D. in Electrical Engineering (in progress)", detail: "Tennessee Technological University, Cookeville, Tennessee, USA." },
   { title: "M.Sc. in Electrical Engineering", detail: "Michael Okpara University of Agriculture, Umudike, Nigeria" },
   { title: "B.Sc. in Electrical and Electronic Engineering", detail: "Ahmadu Bello University, Zaria, Nigeria" },
 ];

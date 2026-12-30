@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Slider } from "@/components/slider";
 import { demand, hours, simulate } from "@/lib/battery-model";
 
 const W = 780;
@@ -82,27 +83,5 @@ export function BatteryModel() {
         </div>
       </div>
     </section>
-  );
-}
-
-function Slider({ label, unit, max, value, onChange }: { label: string; unit: string; max: number; value: number; onChange: (v: number) => void }) {
-  return (
-    <label className="slider">
-      <span className="slider-row">
-        {label}
-        <output>
-          {value.toFixed(1)} {unit}
-        </output>
-      </span>
-      <input
-        type="range"
-        min={0}
-        max={max}
-        step={0.5}
-        value={value}
-        aria-valuetext={`${value} ${unit}`}
-        onChange={(e) => onChange(Number(e.target.value))}
-      />
-    </label>
   );
 }

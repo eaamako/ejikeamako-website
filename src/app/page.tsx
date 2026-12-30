@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BatteryModel } from "@/components/battery-model";
+import { DsoModel } from "@/components/dso-model";
 import { PostCard } from "@/components/post-card";
 import { ProjectRow } from "@/components/project-row";
 import { PublicationItem } from "@/components/publication-item";
@@ -23,12 +24,12 @@ export default function Home() {
         <div>
           <h1>Ejikeme Amako</h1>
           <p className="hero-statement">
-            I work on getting batteries, solar inverters, and communication networks to run the distribution grid together.
+            I help distributed energy resources (DERs) and the grid work together, with communication-aware control tested in real-time simulation.
           </p>
           <p className="mt-4 max-w-[36rem]">
             I’m a Ph.D. researcher in electrical engineering at Tennessee Tech’s Smart Grid Lab, with industry experience in
-            high-voltage utility operations and refinery power systems. I’m looking for full-time roles in power systems, R&amp;D,
-            energy management, and utilities.
+            high-voltage utility operations and refinery power systems. I’m looking for a full-time role in power systems, R&amp;D,
+            energy management, or utilities.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/contact" className="btn btn-primary">
@@ -42,6 +43,7 @@ export default function Home() {
       </section>
 
       <BatteryModel />
+      <DsoModel />
 
       <section className="wrap section">
         <div className="section-head">

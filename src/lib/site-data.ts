@@ -57,7 +57,7 @@ export const projects: Project[] = [
     title: "Multi-Community BESS Scheduling, PV Hosting Capacity, and Active Distribution Network Optimization",
     short: "Multi-community battery scheduling",
     body: "Integrated OpenDSS with MILP optimization to schedule BESS across multi-community networks. Validated results against Typhoon HIL hardware measurements.",
-    finding: "Cut peak demand by about 18% and raised PV hosting capacity by 28%.",
+    finding: "Cut peak demand by 27.2% on a two-community test system, and raised PV capacity by 11.8% at the most constrained site on a utility feeder.",
     tools: ["OpenDSS", "Python", "MILP", "PSO"],
     image: { src: "/images/project3.jpg", alt: "Distribution feeder map showing community connection points, gateways and the DSO control center", width: 730, height: 577, fit: "contain" },
   },

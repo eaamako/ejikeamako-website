@@ -125,8 +125,8 @@
 .model { background: var(--sunk); border-block: 1px solid var(--line); }
 .model-grid { display: grid; gap: 2rem 3.5rem; }
 @media (min-width: 960px) { .model-grid { grid-template-columns: 320px 1fr; align-items: center; } }
-.model svg { display: block; width: 100%; height: auto; overflow: visible; }
-.model svg text { font-family: var(--font-body); fill: var(--muted); font-size: 15px; }
+.model svg, .loop svg { display: block; width: 100%; height: auto; overflow: visible; }
+.model svg text, .loop svg text { font-family: var(--font-body); fill: var(--muted); font-size: 15px; }
 @media (max-width: 640px) { .model svg text { font-size: 28px; } }
 .model-result { font-family: var(--font-display); font-weight: 650; font-size: 1.4rem; line-height: 1.25; color: var(--heading); min-height: 3.75em; }
 .model-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; font-size: 1rem; }
@@ -137,6 +137,24 @@
 .slider-row { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; color: var(--strong); }
 .slider-row output { font-variant-numeric: tabular-nums; }
 .slider input { width: 100%; height: 36px; accent-color: var(--accent); cursor: pointer; }
+
+/* DSO and inverter model */
+.loop { border-bottom: 1px solid var(--line); }
+.loop-grid { display: grid; gap: 2rem 3.5rem; margin-top: 2rem; }
+@media (min-width: 960px) { .loop-grid { grid-template-columns: 320px 1fr; } }
+.loop .chip { padding-inline: 0.8rem; }
+.loop svg text { font-size: 19px; }
+.loop svg text.strong { fill: var(--strong); font-weight: 600; }
+.loop svg text.on-accent { fill: var(--on-accent); font-weight: 700; font-size: 24px; }
+@media (max-width: 640px) { .loop svg text { font-size: 26px; } }
+.loop-result { font-family: var(--font-display); font-weight: 650; font-size: 1.2rem; line-height: 1.3; color: var(--heading); min-height: 7.8em; }
+.loop-detail { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.loop-caption { margin: 0.4rem 0 0.75rem; min-height: 3.3em; }
+.budget { margin-top: 1rem; }
+.budget-bar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; background: var(--line); }
+.budget-bar i { display: block; height: 100%; }
+.budget-scale { display: flex; justify-content: space-between; margin-top: 0.3rem; font-size: 1rem; color: var(--muted); }
+.swatch-dot { width: 13px; height: 13px; border: 0; border-radius: 50%; }
 
 /* Research rows */
 .project { display: grid; gap: 1.25rem 3rem; padding-block: 2.25rem; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
