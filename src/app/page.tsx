@@ -24,7 +24,7 @@ export default function Home() {
         <div>
           <h1>Ejikeme Amako</h1>
           <p className="hero-statement">
-            I develop communication-aware control strategies for integrating distributed energy resources (DERs) into the power grid, validated in real-time simulation environments.
+            I develop communication-aware control strategies for integrating distributed energy resources (DERs) into the power grid, validated through real-time simulation environments to advance grid modernization and smart grid technologies.
           </p>
           <p className="mt-4 max-w-[36rem]">
             I’m a Ph.D. researcher in electrical engineering at Tennessee Tech’s Smart Grid Lab, with industry experience in
