@@ -217,10 +217,7 @@ export function DsoModel() {
               </button>
             ))}
           </div>
-          <div className="mt-6 grid gap-10 md:grid-cols-2">
-            <DroopChart curve={curves[chosen]} state={now[chosen]} />
-            <Waveform power={0.9 * (sun / 100)} q={now[chosen].q} />
-          </div>
+          <DroopChart curve={curves[chosen]} state={now[chosen]} />
         </div>
 
         <p className="mt-8 max-w-[75ch]">
@@ -229,9 +226,7 @@ export function DsoModel() {
           against 4.8% for inverters acting alone, and curtailed 0.51% of the solar energy instead of 1.65%.
         </p>
         <p className="muted mt-3 max-w-[85ch] text-base">
-          A simplified simulation based on Chapters 6 and 7 of my dissertation, slowed down {SLOWDOWN} times. The message delays and
-          Volt-VAr curves follow the study. The feeder voltages are made up for this page. Voltages are per unit (pu), where 1.00 is
-          nominal.
+          A simplified model made for this page to illustrate the idea.
         </p>
       </div>
     </section>
@@ -252,67 +247,35 @@ function DroopChart({ curve, state }: { curve: number; state: { v: number; q: nu
   const doing = share === 0 ? "resting, with no reactive power needed" : `${state.q < 0 ? "absorbing" : "injecting"} reactive power at ${share}% of its rating`;
   const { v2, v3 } = deadband(curve);
   return (
-    <figure>
+    <figure className="mt-6 grid gap-x-14 md:grid-cols-[320px_minmax(0,600px)]">
       <figcaption>
         <h3 className="text-xl">Its Volt-VAr curve</h3>
         <p className="loop-caption">
           At {pu(state.v)} pu it is {doing}. It stays idle between {pu(v2)} and {pu(v3)} pu.
         </p>
       </figcaption>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Volt-VAr curve ${curve} of 9. The inverter is ${doing}.`}>
-        <rect x={vx(LIMIT)} y={30} width={vx(1.09) - vx(LIMIT)} height={220} fill="var(--sunk)" />
-        <text x={vx(1.09) - 6} y={50} textAnchor="end">Too high</text>
-        <line x1={vx(0.91)} x2={vx(1.09)} y1={qy(0)} y2={qy(0)} stroke="var(--line-strong)" />
-        <text x={vx(0.91)} y={36}>Inject</text>
-        <text x={vx(0.91)} y={246}>Absorb</text>
-        {[0.95, 1, 1.05].map((v) => (
-          <g key={v}>
-            <line x1={vx(v)} x2={vx(v)} y1={30} y2={250} stroke="var(--line)" />
-            <text x={vx(v)} y={280} textAnchor="middle">{v.toFixed(2)}</text>
-          </g>
-        ))}
-        <path d={droop(DEFAULT_CURVE)} fill="none" stroke="var(--muted)" strokeWidth={2} strokeDasharray="6 5" />
-        <path d={droop(curve)} fill="none" stroke="var(--accent)" strokeWidth={3.5} strokeLinejoin="round" />
-        <circle cx={vx(state.v)} cy={qy(state.q)} r={9} fill="var(--solar)" stroke="var(--bg)" strokeWidth={3} />
-      </svg>
-      <div className="model-legend mt-2">
-        <span><i className="swatch" style={{ borderColor: "var(--accent)" }} /> In use (curve {curve} of 9)</span>
-        <span><i className="swatch" style={{ borderColor: "var(--muted)", borderTopStyle: "dashed" }} /> IEEE 1547 default</span>
-        <span><i className="swatch swatch-dot" style={{ background: "var(--solar)" }} /> Operating now</span>
-      </div>
-    </figure>
-  );
-}
-
-/** Two 60 Hz cycles at the inverter terminals. Absorbing reactive power makes the exported current lead. */
-function Waveform({ power, q }: { power: number; q: number }) {
-  const size = Math.hypot(power, q);
-  const shift = size ? Math.atan2(-q, power) : 0;
-  const degrees = Math.round((Math.abs(shift) * 180) / Math.PI);
-  const wave = (amp: number, phase: number) =>
-    `M${Array.from({ length: 101 }, (_, k) => `${(20 + (k / 100) * (W - 40)).toFixed(1)},${(140 - amp * 100 * Math.sin((k / 100) * 4 * Math.PI + phase)).toFixed(1)}`).join("L")}`;
-  const text =
-    size < 0.005
-      ? "No sun, so no current is flowing."
-      : degrees === 0
-        ? "Current is in step with voltage, so all of the output is real power."
-        : `Current runs ${degrees}° ${shift > 0 ? "ahead of" : "behind"} voltage. That shift is the reactive power.`;
-  return (
-    <figure>
-      <figcaption>
-        <h3 className="text-xl">Its output, within 33 milliseconds</h3>
-        <p className="loop-caption">{text}</p>
-      </figcaption>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Voltage and current waveforms. ${text}`}>
-        <line x1={20} x2={W - 20} y1={140} y2={140} stroke="var(--line-strong)" />
-        <path d={wave(1, 0)} fill="none" stroke="var(--muted)" strokeWidth={2} strokeDasharray="6 5" />
-        <path d={wave(size, shift)} fill="none" stroke="var(--solar)" strokeWidth={3.5} />
-        <text x={20} y={280}>0 ms</text>
-        <text x={W - 20} y={280} textAnchor="end">33 ms</text>
-      </svg>
-      <div className="model-legend mt-2">
-        <span><i className="swatch" style={{ borderColor: "var(--muted)", borderTopStyle: "dashed" }} /> Voltage</span>
-        <span><i className="swatch" style={{ borderColor: "var(--solar)" }} /> Current</span>
+      <div>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Volt-VAr curve ${curve} of 9. The inverter is ${doing}.`}>
+          <rect x={vx(LIMIT)} y={30} width={vx(1.09) - vx(LIMIT)} height={220} fill="var(--sunk)" />
+          <text x={vx(1.09) - 6} y={50} textAnchor="end">Too high</text>
+          <line x1={vx(0.91)} x2={vx(1.09)} y1={qy(0)} y2={qy(0)} stroke="var(--line-strong)" />
+          <text x={vx(0.91)} y={36}>Inject</text>
+          <text x={vx(0.91)} y={246}>Absorb</text>
+          {[0.95, 1, 1.05].map((v) => (
+            <g key={v}>
+              <line x1={vx(v)} x2={vx(v)} y1={30} y2={250} stroke="var(--line)" />
+              <text x={vx(v)} y={280} textAnchor="middle">{v.toFixed(2)}</text>
+            </g>
+          ))}
+          <path d={droop(DEFAULT_CURVE)} fill="none" stroke="var(--muted)" strokeWidth={2} strokeDasharray="6 5" />
+          <path d={droop(curve)} fill="none" stroke="var(--accent)" strokeWidth={3.5} strokeLinejoin="round" />
+          <circle cx={vx(state.v)} cy={qy(state.q)} r={9} fill="var(--solar)" stroke="var(--bg)" strokeWidth={3} />
+        </svg>
+        <div className="model-legend mt-2">
+          <span><i className="swatch" style={{ borderColor: "var(--accent)" }} /> In use (curve {curve} of 9)</span>
+          <span><i className="swatch" style={{ borderColor: "var(--muted)", borderTopStyle: "dashed" }} /> IEEE 1547 default</span>
+          <span><i className="swatch swatch-dot" style={{ background: "var(--solar)" }} /> Operating now</span>
+        </div>
       </div>
     </figure>
   );

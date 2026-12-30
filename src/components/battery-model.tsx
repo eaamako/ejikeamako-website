@@ -79,7 +79,7 @@ export function BatteryModel() {
             <path d={line(m.net)} fill="none" stroke="var(--solar)" strokeWidth={2} strokeDasharray="6 5" />
             <path d={line(m.out)} fill="none" stroke="var(--accent)" strokeWidth={3.5} strokeLinejoin="round" />
           </svg>
-          <p className="muted mt-3 text-base">A simplified model made for this page, not data from my published studies.</p>
+          <p className="muted mt-3 text-base">A simplified model made for this page to illustrate the idea.</p>
         </div>
       </div>
     </section>
