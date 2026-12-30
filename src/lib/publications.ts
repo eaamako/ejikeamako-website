@@ -24,7 +24,7 @@ const TTU = "Amako, E. A., Arzani, A., & Mahajan, S. M.";
 export const publications: Publication[] = [
   // Journal papers
   { type: "journal", year: 2026, authors: TTU, title: "Integrated Power–Communication Framework for BESS Scheduling in Multi-Community Active Distribution Networks", venue: "IEEE Transactions on Industry Applications", details: "pp. 1–11", doi: "10.1109/TIA.2026.3731545" },
-  { type: "journal", year: 2026, authors: TTU, title: "DSO-Coordinated Adaptive Droop Scheduling for Smart Inverter Functions in Active Distribution Networks Using Real-Time Co-Simulation", venue: "IEEE Transactions on Smart Grid", note: "Submitted" },
+  { type: "journal", year: 2026, authors: "Amako, E. A., Arzani, A., Khadka, S., & Mahajan, S. M.", title: "DSO-Coordinated Adaptive Droop Scheduling for Smart Inverter Functions in Active Distribution Networks Using Real-Time Co-Simulation", venue: "IEEE Transactions on Industry Applications", note: "Submitted" },
   { type: "journal", year: 2025, authors: TTU, title: "Heuristic-Based Scheduling of BESS for Multi-Community Large-Scale Active Distribution Network", venue: "Electricity", details: "6(3), 36", doi: "10.3390/electricity6030036" },
   { type: "journal", year: 2022, authors: "Obi, P. I., Oputa, O., & Amako, E. A.", title: "Optimal Load Scheduling of Power Plants in a Grid Considering the Plant’s Capacity and Line Losses", venue: "Arid Zone Journal of Engineering, Technology and Environment", details: "18(4), 669–682" },
   { type: "journal", year: 2022, authors: "Obi, P. I., Amako, E. A., & Ezeonye, C. S.", title: "High Impedance Fault Arc Analysis on 11 kV Distribution Networks", venue: "Nigerian Journal of Technological Development", details: "Online ISSN: 2437-2110, 143–149" },
@@ -52,7 +52,6 @@ export const publications: Publication[] = [
   { type: "dissertation", year: 2026, authors: "Amako, E. A.", title: "Communication-Aware Scheduling and Coordination of DERs in Active Distribution Networks", venue: "Tennessee Technological University", details: "ProQuest Dissertations & Theses, 33033537", url: "https://www.proquest.com/openview/ccaab5e0c71e7789112faf3b42e2bdd7/1?pq-origsite=gscholar&cbl=18750&diss=y" },
 
   // Posters
-  { type: "poster", year: 2026, authors: TTU, title: "DSO-Coordinated Adaptive Droop Scheduling for Smart Inverter Functions in Active Distribution Networks Using Real-Time Co-Simulation", venue: "IEEE Transactions on Smart Grid", note: "Journal architecture submitted" },
   { type: "poster", year: 2025, authors: TTU, title: "BESS Scheduling for Two Communities of an Active Distribution Network", venue: "9th IEEE Texas Power and Energy Conference (TPEC)" },
   { type: "poster", year: 2025, authors: TTU, title: "Integrated Power–Communication Framework for BESS Scheduling", venue: "Tennessee Renewable Energy & Economic Development Council (TREEDC) Conference" },
   { type: "poster", year: 2024, authors: TTU, title: "Optimal Sizing of PV Plants in a Utility Distribution Feeder", venue: "Tennessee Renewable Energy & Economic Development Council (TREEDC) Conference" },

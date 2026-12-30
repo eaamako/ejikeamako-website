@@ -28,7 +28,7 @@ export default function PublicationsPage() {
       }
     >
       <PublicationList />
-      <p className="muted">Last updated December 29, 2026</p>
+      <p className="muted">Last updated December 30, 2026</p>
     </PageShell>
   );
 }

@@ -87,9 +87,12 @@ function Actions({ pub }: { pub: Publication }) {
   return (
     <div className="pub-actions muted">
       {pub.doi && <span className="inline-flex min-h-[36px] items-center">doi: {pub.doi}</span>}
-      <button type="button" className="link" onClick={copy} aria-live="polite">
-        {label}
-      </button>
+      {/* A submitted paper has nothing to cite yet */}
+      {pub.note !== "Submitted" && (
+        <button type="button" className="link" onClick={copy} aria-live="polite">
+          {label}
+        </button>
+      )}
     </div>
   );
 }
